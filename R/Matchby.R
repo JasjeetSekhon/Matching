@@ -180,7 +180,8 @@ Matchby <- function(Y=NULL, Tr, X, by, estimand="ATT", M=1, ties=FALSE, replace=
     ret$nobs  <- length(Yt)
     ret$wnobs  <- sum.tw
     ret$orig.treated.nobs  <- orig.treated.nobs
-    ret$ndrops  <- orig.treated.nobs-ret$wnobs
+    target <- switch(estimand, ATE=nobs, ATC=nobs-orig.treated.nobs, orig.treated.nobs)
+    ret$ndrops  <- target-ret$wnobs
     ret$estimand  <- estimand
     ret$version  <- version
     class(ret)  <- "Matchby"
@@ -249,7 +250,7 @@ summary.Matchby  <- function(object, ..., digits=5)
         
     if ( object$ndrops > 0)
         {
-          cat("Number of treated observations dropped....... ", object$ndrops, "\n")
+          cat("Number of observations dropped............... ", object$ndrops, "\n")
           cat("\n")
         }
 
