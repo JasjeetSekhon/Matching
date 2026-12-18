@@ -130,6 +130,10 @@ Matchby <- function(Y=NULL, Tr, X, by, estimand="ATT", M=1, ties=FALSE, replace=
             next
           }
 
+        # Match indices refer to the rows retained after common support trimming.
+        if(!is.null(t1$index.support))
+          tmp.index.nobs <- tmp.index.nobs[t1$index.support]
+
         weights  <- c(weights, t1$weights)
 
         index.treated <- c(index.treated,(tmp.index.nobs)[t1$index.treated])
