@@ -577,6 +577,9 @@ Match  <- function(Y=NULL,Tr,X,Z=X,V=rep(1,length(Y)), estimand="ATT", M=1,
                MatchLoopC=ret$MatchLoopC, version=version,
                estimand=estimand.orig)
 
+    if(CommonSupport)
+      z$index.support <- which(indx3)
+
     if(MatchbyAI)
       {
         z$YCAUS   <- ret$YCAUS

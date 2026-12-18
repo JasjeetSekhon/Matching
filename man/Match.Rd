@@ -107,11 +107,10 @@ Match(Y=NULL, Tr, X, Z = X, V = rep(1, length(Y)), estimand = "ATT", M = 1,
     \emph{inliers} while the caliper option drops both.
     If \code{CommonSupport==TRUE}, common support will be enforced on
     the first variable in the \code{X} matrix.  Note that dropping
-    observations generally changes the quantity being estimated. Use of
-    this option renders it impossible to use the returned
-    objects \code{index.treated} and \code{index.control} to
-    reconstruct the matched dataset.  The returned object \code{mdata}
-    will, however, still contain the matched dataset.  Seriously, don't
+    observations generally changes the quantity being estimated. With
+    this option, \code{index.treated} and \code{index.control} refer to
+    the retained rows. Use \code{index.support} to recover the original
+    row numbers, or use \code{mdata} for the matched dataset.  Seriously, don't
     use this option; use the \code{caliper} option instead.}
   \item{Weight}{ A scalar for the type of weighting scheme the matching
     algorithm should use when weighting each of the covariates in
@@ -267,6 +266,8 @@ Match(Y=NULL, Tr, X, Z = X, V = rep(1, length(Y)), estimand = "ATT", M = 1,
     can be recovered by
     \code{rbind(X[index.treated,],X[index.control,])}. The user should
     generally just examine the output of \code{mdata}.}
+  \item{index.support}{When \code{CommonSupport=TRUE}, the original row
+    numbers retained before matching.}
   \item{index.dropped}{A vector containing the observation numbers from
     the original data which were dropped (if any) in the matched dataset
     because of various options such as \code{caliper} and
