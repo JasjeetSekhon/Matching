@@ -88,6 +88,7 @@ Matchby <- function(Y=NULL, Tr, X, by, estimand="ATT", M=1, ties=FALSE, replace=
         Kcount <- as.matrix(rep(0, nobs))    
         KKcount <- as.matrix(rep(0, nobs))
         YCAUS <- matrix(0, nrow=nobs, ncol=1)
+        eligible <- logical(nobs)
 
         if(Var.calc>0)
           Sigs <- matrix(0, nrow=nobs, ncol=1)
@@ -137,6 +138,7 @@ Matchby <- function(Y=NULL, Tr, X, by, estimand="ATT", M=1, ties=FALSE, replace=
 
         if(AI)
           {
+            eligible[tmp.index.nobs] <- Tr[tmp.index.nobs] == 1
             YCAUS[tmp.index.nobs]   <- t1$YCAUS
             Kcount[tmp.index.nobs]  <- t1$Kcount
             KKcount[tmp.index.nobs] <- t1$KKcount
@@ -194,10 +196,10 @@ Matchby <- function(Y=NULL, Tr, X, by, estimand="ATT", M=1, ties=FALSE, replace=
             Sigs <- 0.5 * matrix(1, nobs, 1) %*% (t(eps.sq) %*% weights)/sum(weights)
           }
         
-        SN <- orig.treated.nobs
+        SN <- sum(eligible)
         var.pop=sum((Sigs*((1-Tr)*Kcount*Kcount-(1-Tr)*KKcount))/(SN*SN))
         
-        dvar.pop <- sum(Tr*(YCAUS-est)*(YCAUS-est))/(SN*SN)
+        dvar.pop <- sum((YCAUS[eligible]-est)^2)/(SN*SN)
         
         var <- var.pop + dvar.pop
         
